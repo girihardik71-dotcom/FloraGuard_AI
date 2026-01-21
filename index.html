@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraGuard AI | Smart Plant Health Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>FloraGuard AI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-view="home">Home</a>
+            <a href="#" class="nav-link" data-view="analysis">Analysis</a>
+            <a href="#" class="nav-link">Community</a>
+        </div>
+        <button class="btn-primary small nav-link-btn" data-view="analysis">Get App</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- HOME VIEW -->
+        <div id="view-home" class="view-section active-view">
+            <section class="hero-section">
+                <h1>Revive Your Garden with <br><span class="gradient-text">Artificial Intelligence</span></h1>
+                <p class="subtitle">Instantly diagnose plant diseases, get expert solutions, and find the perfect
+                    fertilizer
+                    match with just a photo or description.</p>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn-primary" id="home-start-btn" style="margin: 0 auto;">
+                        Start Assessment <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-camera"></i></div>
+                    <h3>Instant Diagnosis</h3>
+                    <p>Upload a photo of your sick plant and our AI will identify the disease with 98% accuracy in
+                        seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-flask"></i></div>
+                    <h3>Soil Analysis</h3>
+                    <p>Comprehensive soil health checks including pH balance, moisture levels, and texture
+                        classification.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <h3>Expert Consultation</h3>
+                    <p>Get personalized advice from our AI Agronomists and Plant Pathologists for complex issues.</p>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <h2>Ready to Save Your Plants?</h2>
+                <p>Join thousands of gardeners who trust FloraGuard AI for healthy, thriving gardens.</p>
+                <div style="display: flex; justify-content: center;">
+                    <button class="btn-primary nav-link-btn" data-view="analysis">
+                        Launch App Now
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ANALYSIS VIEW -->
+        <div id="view-analysis" class="view-section">
+            <section class="app-interface glass-panel">
+                <!-- Left Side: Inputs -->
+                <div class="input-panel">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="image"><i class="fa-solid fa-camera"></i> Image
+                            Scan</button>
+                        <button class="tab-btn" data-tab="text"><i class="fa-solid fa-pen-to-square"></i>
+                            Diagnosis</button>
+                        <button class="tab-btn" data-tab="soil"><i class="fa-solid fa-layer-group"></i> Soil
+                            Health</button>
+                    </div>
+
+                    <div class="tab-content active" id="tab-image">
+                        <div class="upload-zone" id="drop-zone">
+                            <input type="file" id="file-input" accept="image/*" hidden>
+                            <div class="upload-content">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p>Drag & Drop scan image here</p>
+                                <span>or click to browse</span>
+                            </div>
+                            <div class="image-preview hidden">
+                                <img id="preview-img" src="" alt="Preview">
+                                <button class="remove-btn"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-text">
+                        <div class="text-input-wrapper">
+                            <textarea id="symptom-text"
+                                placeholder="e.g., The leaves are turning yellow with brown edges, and there are small white bugs..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-soil">
+                        <div class="soil-form">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-flask"></i> pH Level (0-14)</label>
+                                <div class="range-container">
+                                    <input type="range" id="soil-ph" min="0" max="14" step="0.5" value="7">
+                                    <span class="range-value" id="ph-val">7.0</span>
+                                </div>
+                                <div class="range-labels">
+                                    <span>Acidic</span><span>Neutral</span><span>Alkaline</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-droplet"></i> Moisture Level</label>
+                                <select id="soil-moisture">
+                                    <option value="dry">Dry / Sandy</option>
+                                    <option value="moist" selected>Moist / Ideal</option>
+                                    <option value="wet">Wet / Waterlogged</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-temperature-half"></i> Temp (°C)</label>
+                                    <input type="number" id="soil-temp" value="25" min="-10" max="60">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-mound"></i> Soil Type</label>
+                                    <select id="soil-type">
+                                        <option value="loam">Loamy (Ideal)</option>
+                                        <option value="clay">Clay</option>
+                                        <option value="sandy">Sandy</option>
+                                        <option value="peaty">Peaty</option>
+                                        <option value="silty">Silty</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="analyze-btn" class="btn-primary full-width">
+                        <span class="btn-text">Analyze Plant Health</span>
+                        <span class="btn-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    </button>
+                </div>
+
+                <!-- Right Side: Results -->
+                <div class="results-panel" id="results-panel">
+                    <!-- State: Empty/Placeholder -->
+                    <div class="result-placeholder active">
+                        <div class="placeholder-graphic">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3>AI Ready to Scan</h3>
+                        <p>Upload an image or describe symptoms to start the diagnosis.</p>
+                    </div>
+
+                    <!-- State: Loading -->
+                    <div class="result-loading">
+                        <div class="scanner-animation">
+                            <div class="scan-line"></div>
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <p>Analyzing biological markers...</p>
+                    </div>
+
+                    <!-- State: Success -->
+                    <div class="result-content">
+                        <div class="diagnosis-header">
+                            <div class="status-badge critical">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Disease Detected
+                            </div>
+                            <h2 id="disease-name">Powdery Mildew</h2>
+                            <div class="confidence-meter">
+                                <span>Confidence</span>
+                                <div class="meter-bar">
+                                    <div class="fill" style="width: 94%"></div>
+                                </div>
+                                <span>94%</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4><i class="fa-solid fa-stethoscope"></i> Diagnosis</h4>
+                                <p id="disease-desc">A fungal fit...</p>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fa-solid fa-flask"></i> Recommended Solution</h4>
+                                <ul class="solution-list" id="solution-list"></ul>
+                            </div>
+                            <div class="analysis-card highlight">
+                                <h4><i class="fa-solid fa-seedling"></i> Fertilizer Suggestion</h4>
+                                <div class="fertilizer-recommendation">
+                                    <i class="fa-solid fa-bottle-droplet"></i>
+                                    <div>
+                                        <span class="fert-name" id="fertilizer-name">Nitrogen-Rich Liquid Feed</span>
+                                        <span class="fert-note" id="fertilizer-note">To boost leaf recovery</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expert Consultation Section -->
+            <section class="expert-section glass-panel" id="consultation">
+                <div class="expert-header">
+                    <h2><i class="fa-solid fa-user-doctor"></i> Ask an Expert</h2>
+                    <p>Get professional advice tailored to your specific needs.</p>
+
+                    <div class="expert-toggles">
+                        <button class="expert-btn active" data-expert="plant">
+                            <i class="fa-solid fa-leaf"></i> Plant Pathologist
+                        </button>
+                        <button class="expert-btn" data-expert="soil">
+                            <i class="fa-solid fa-mound"></i> Soil Agronomist
+                        </button>
+                    </div>
+                </div>
+
+                <div class="consultation-layout">
+                    <div class="consult-form">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="consult-name" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label id="context-label">Plant Name</label>
+                            <input type="text" id="consult-context" placeholder="e.g. Tomato Plant">
+                        </div>
+                        <div class="form-group">
+                            <label>Describe the Issue</label>
+                            <textarea id="consult-query" placeholder="Describe what's wrong..."></textarea>
+                        </div>
+                        <button class="btn-primary" id="consult-submit-btn">
+                            Submit Question <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div class="consult-response-area" id="consult-response-area">
+                        <div class="empty-state">
+                            <i class="fa-regular fa-comments"></i>
+                            <p>Select an expert and ask away!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
