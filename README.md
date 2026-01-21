@@ -1,6 +1,6 @@
 # FloraGuard AI 🌿
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/import?repository-url=https%3A%2F%2Fgithub.com%2Fgirihardik71-dotcom%2FFloraGuard-AI)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/import?repository-url=https%3A%2F%2Fgithub.com%2Fgirihardik71-dotcom%2FFloraGuard_AI)
 
 FloraGuard AI is a smart plant health detection application that uses AI to diagnose plant diseases and analyze soil health.
 
